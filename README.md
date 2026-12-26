@@ -1,8 +1,8 @@
-# Build iPhone apps with AI: 4 must-have skills and the full list
+# Build iPhone apps with AI: 5 must-have skills and the full list
 
 You can build a real iPhone app with an AI coding agent like Claude Code. Out of the box it makes the same mistakes again and again: old Apple code, screens it never looks at, and an app that Apple rejects. Skills fix that. A skill is a folder of instructions that the agent loads when it needs them.
 
-This page has the **4 skills to start with**, then the full list of **42 skills, packs and lists**, sorted by the job they do, and 3 tools they work with.
+This page has the **5 must-have skills to start with**, then **40 more**: skills, packs, lists and tools, sorted by the job they do.
 
 - Stars, licences and dates were read on GitHub on **26 December 2026**. Stars show interest. They do not prove quality.
 - The descriptions come from each project's own README and skill file. **We did not install and test them.**
@@ -17,16 +17,17 @@ This page has the **4 skills to start with**, then the full list of **42 skills,
 - **An AI coding agent.** The commands below are for Claude Code. Most of these skills use the open Agent Skills format, so they also work in Codex, Cursor and others.
 - **Node.js 18 or newer** for the `npx skills add` installer.
 
-## The 4 must-have skills
+## The 5 must-have skills
 
-One for each step: write the screens, run and test the app, check it before review, send it to Apple.
+One for each step: write the screens, build the app, run and test it, check it before review, send it to Apple.
 
 | # | Skill | Job | Stars | Licence |
 |---|---|---|---|---|
 | 1 | [SwiftUI Pro](https://github.com/twostraws/SwiftUI-Agent-Skill) | The agent writes modern screens and catches the typical AI mistakes | 6,825 | MIT |
-| 2 | [iOS Simulator Skill](https://github.com/conorluddy/ios-simulator-skill) | The agent builds the app, opens it in the simulator, taps through it and reads the logs | 1,377 | MIT |
-| 3 | [App Store Preflight](https://github.com/truongduy2611/app-store-preflight-skills) | Checks the project for the usual reasons Apple rejects an app, before you submit | 1,452 | MIT |
-| 4 | [App Store Connect skills](https://github.com/rorkai/app-store-connect-cli-skills) | TestFlight, builds, app page texts and submission, from the terminal | 1,204 | MIT |
+| 2 | [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) | The agent builds and runs the app by itself, on simulators and real devices | 6,691 | MIT |
+| 3 | [iOS Simulator Skill](https://github.com/conorluddy/ios-simulator-skill) | The agent builds the app, opens it in the simulator, taps through it and reads the logs | 1,377 | MIT |
+| 4 | [App Store Preflight](https://github.com/truongduy2611/app-store-preflight-skills) | Checks the project for the usual reasons Apple rejects an app, before you submit | 1,452 | MIT |
+| 5 | [App Store Connect skills](https://github.com/rorkai/app-store-connect-cli-skills) | TestFlight, builds, app page texts and submission, from the terminal | 1,204 | MIT |
 
 ## 1. SwiftUI Pro
 
@@ -53,7 +54,31 @@ npx skills add https://github.com/twostraws/swiftui-agent-skill --skill swiftui-
 
 Source: [README](https://github.com/twostraws/SwiftUI-Agent-Skill#readme)
 
-## 2. iOS Simulator Skill
+## 2. MobileBuildMCP
+
+By Sentry. The repository was called XcodeBuildMCP before.
+
+**What it does:** the agent builds, runs and tests iOS and macOS projects on simulators and on real devices. Strictly it is a tool, not a skill: an MCP server and a command line program. It comes with two small skills that teach the agent how to use it.
+
+**Install (Claude Code):**
+
+```bash
+claude mcp add MobileBuildMCP -- npx -y mobilebuildmcp@latest mcp
+```
+
+**Install its skills:**
+
+```bash
+npx -y mobilebuildmcp@latest init
+```
+
+**Needs:** macOS 14.5 or newer, Xcode 16 or newer and Node.js 18 or newer. Real devices need code signing set up in Xcode.
+
+**Good to know:** it sends its own error reports to Sentry. Its README has a Privacy section that says how to turn that off.
+
+Source: [README](https://github.com/getsentry/MobileBuildMCP#readme)
+
+## 3. iOS Simulator Skill
 
 By Conor Luddy.
 
@@ -81,7 +106,7 @@ npx skills add conorluddy/ios-simulator-skill
 
 Source: [README](https://github.com/conorluddy/ios-simulator-skill#readme)
 
-## 3. App Store Preflight
+## 4. App Store Preflight
 
 By truongduy2611.
 
@@ -104,7 +129,7 @@ npx skills add truongduy2611/app-store-preflight-skills
 
 Source: [README](https://github.com/truongduy2611/app-store-preflight-skills#readme)
 
-## 4. App Store Connect skills
+## 5. App Store Connect skills
 
 By rorkai, the makers of the `asc` command line tool.
 
@@ -130,23 +155,14 @@ claude plugin install asc@rorkai
 
 Source: [README](https://github.com/rorkai/app-store-connect-cli-skills#readme), [asc README](https://github.com/rorkai/App-Store-Connect-CLI#readme)
 
-## 3 tools the skills work with
+## 2 more tools the skills work with
 
 These are not skills. They are programs that give the agent hands.
 
 | Tool | What it does | Stars | Licence |
 |---|---|---|---|
-| [MobileBuildMCP](https://github.com/getsentry/MobileBuildMCP) (Sentry) | An MCP server and command line tool: the agent builds, runs and tests iOS and macOS projects on simulators and real devices. The repository was called XcodeBuildMCP before | 6,691 | MIT |
-| [App Store Connect CLI](https://github.com/rorkai/App-Store-Connect-CLI) (`asc`) | TestFlight, builds, submissions, signing and more from the terminal | 8,716 | MIT |
+| [App Store Connect CLI](https://github.com/rorkai/App-Store-Connect-CLI) (`asc`) | TestFlight, builds, submissions, signing and more from the terminal. The App Store Connect skills need it | 8,716 | MIT |
 | [Xcode's own MCP server](https://developer.apple.com/documentation/xcode/giving-external-agents-access-to-xcode) (Apple) | Lets an agent outside Xcode work on the project you have open in Xcode | | |
-
-**MobileBuildMCP in Claude Code:**
-
-```bash
-claude mcp add MobileBuildMCP -- npx -y mobilebuildmcp@latest mcp
-```
-
-Needs macOS 14.5 or newer, Xcode 16 or newer and Node.js 18 or newer. It sends its own error reports to Sentry. Its README has a Privacy section that says how to turn that off.
 
 **Xcode's own MCP server in Claude Code** (from Apple's guide): in Xcode open Settings, then Intelligence, and allow external agents. Then:
 
@@ -162,7 +178,7 @@ Open your project in Xcode before you prompt the agent. Other guides say this ar
 
 | Skill | By | What it is for | Stars | Licence |
 |---|---|---|---|---|
-| [SwiftUI Pro](https://github.com/twostraws/SwiftUI-Agent-Skill) | Paul Hudson | One of the 4 above. Modern screens, catches typical AI mistakes | 6,825 | MIT |
+| [SwiftUI Pro](https://github.com/twostraws/SwiftUI-Agent-Skill) | Paul Hudson | One of the 5 above. Modern screens, catches typical AI mistakes | 6,825 | MIT |
 | [Dimillian Skills](https://github.com/Dimillian/Skills) | Thomas Ricouard | A set: SwiftUI patterns, cleaning up big views, a speed check, concurrency, App Store release notes. Last update March 2026 | 4,081 | MIT |
 | [SwiftUI Expert](https://github.com/AvdLee/SwiftUI-Agent-Skill) | Antoine van der Lee | Best practices for SwiftUI, a second opinion next to SwiftUI Pro | 3,996 | MIT |
 | [FWC SwiftUI Skills](https://github.com/FloWritesCode/fwc-swiftui-skills) | Florian Schweizer | Modern SwiftUI, with Liquid Glass and the folding iPhone | 476 | MIT |
@@ -189,7 +205,7 @@ Open your project in Xcode before you prompt the agent. Other guides say this ar
 
 | Skill | By | What it is for | Stars | Licence |
 |---|---|---|---|---|
-| [iOS Simulator Skill](https://github.com/conorluddy/ios-simulator-skill) | Conor Luddy | One of the 4 above. Builds, runs and taps through the app | 1,377 | MIT |
+| [iOS Simulator Skill](https://github.com/conorluddy/ios-simulator-skill) | Conor Luddy | One of the 5 above. Builds, runs and taps through the app | 1,377 | MIT |
 | [Swift Testing Pro](https://github.com/twostraws/Swift-Testing-Agent-Skill) | Paul Hudson | Writing tests with Swift Testing | 491 | MIT |
 | [Swift Testing Expert](https://github.com/AvdLee/Swift-Testing-Agent-Skill) | Antoine van der Lee | Better tests, moving from the older XCTest | 484 | MIT |
 | [Swift Testing Agent Skill](https://github.com/bocato/swift-testing-agent-skill) | Eduardo Bocato | Test doubles, fixtures, async tests | 80 | MIT |
@@ -229,8 +245,8 @@ Open your project in Xcode before you prompt the agent. Other guides say this ar
 
 | Skill | By | What it is for | Stars | Licence |
 |---|---|---|---|---|
-| [App Store Preflight](https://github.com/truongduy2611/app-store-preflight-skills) | truongduy2611 | One of the 4 above. Finds reasons Apple would reject the app | 1,452 | MIT |
-| [App Store Connect skills](https://github.com/rorkai/app-store-connect-cli-skills) | rorkai | One of the 4 above. TestFlight, builds, metadata, submission | 1,204 | MIT |
+| [App Store Preflight](https://github.com/truongduy2611/app-store-preflight-skills) | truongduy2611 | One of the 5 above. Finds reasons Apple would reject the app | 1,452 | MIT |
+| [App Store Connect skills](https://github.com/rorkai/app-store-connect-cli-skills) | rorkai | One of the 5 above. TestFlight, builds, metadata, submission | 1,204 | MIT |
 | [App Store Review Skill](https://github.com/safaiyeh/app-store-review-skill) | safaiyeh | Checks your code against Apple's App Review rules | 563 | MIT |
 | [App Store ASO](https://github.com/TimBroddin/app-store-aso-skill) | Tim Broddin | Title, keywords and description so people find the app | 104 | MIT |
 
